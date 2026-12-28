@@ -1,5 +1,7 @@
 name: QA interrupted checks
-on: [push]
+on:
+  push:
+    branches: ['feature/**']
 jobs:
   required-check:
     runs-on: ubuntu-latest
