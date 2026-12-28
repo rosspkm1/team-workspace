@@ -1,0 +1,25 @@
+name: QA interrupted checks
+on:
+  pull_request:
+    branches: ["qa/interrupted-ci*"]
+jobs:
+  required-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.event.pull_request.head.sha }}" }
+      - run: |
+          mode=$(cat .github/qa-mode.txt); echo "mode=$mode attempt=$GITHUB_RUN_ATTEMPT"
+          case "$mode" in
+            timeout-*) [ "$GITHUB_RUN_ATTEMPT" -gt "${mode#timeout-}" ] || sleep 300 ;;
+            fail) exit 1 ;;
+          esac
+  optional-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.event.pull_request.head.sha }}" }
+      - run: |
+          [ "$(cat .github/qa-mode.txt)" != "optional-timeout" ] || sleep 300
