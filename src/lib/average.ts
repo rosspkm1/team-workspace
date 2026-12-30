@@ -1,3 +1,4 @@
+// Returns 0 for an empty array.
 /**
  * Arithmetic mean of a list of numbers.
  *
