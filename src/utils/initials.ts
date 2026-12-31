@@ -1,3 +1,6 @@
+/** Default size of an avatar that shows initials, in pixels. */
+export const INITIALS_AVATAR_SIZE = 32;
+
 /**
  * Build initials from a name: the upper-cased first character of each
  * whitespace-separated word, joined with no separator.
